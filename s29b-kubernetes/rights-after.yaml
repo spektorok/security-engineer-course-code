@@ -1,0 +1,31 @@
+# The invoices pod gets its own account. The account may read one setting and nothing else.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: invoices
+  namespace: shop
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: read-settings
+  namespace: shop
+rules:
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    resourceNames: ["settings"]
+    verbs: ["get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: invoices-read-settings
+  namespace: shop
+subjects:
+  - kind: ServiceAccount
+    name: invoices
+    namespace: shop
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: read-settings

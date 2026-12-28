@@ -1,0 +1,7 @@
+FROM python:3.14-alpine
+WORKDIR /srv
+ENV HOST=0.0.0.0
+COPY app.py .
+RUN adduser -D -H -u 10001 app
+USER 10001
+CMD ["python3", "-u", "app.py"]

@@ -1,0 +1,7 @@
+{
+  "find the person by": "email",
+  "an invoice opens for": "anyone who signed in",
+  "when a person leaves": "wait until the session ends",
+  "password next to the company login": true,
+  "a company domain is": "typed in a form"
+}

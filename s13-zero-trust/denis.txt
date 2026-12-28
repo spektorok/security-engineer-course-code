@@ -1,0 +1,3 @@
+header = "Cookie: session=demo-denis-1"
+header = "X-Device: lap-22"
+header = "X-Device-Key: demo-device-key-22"

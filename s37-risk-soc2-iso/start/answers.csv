@@ -1,0 +1,6 @@
+number,question,answer
+3,Is the access of people who left closed within one day?,yes
+8,Do all accounts use a second factor?,yes
+14,Is the site open only over HTTPS?,yes
+21,Do you make backups and test that they can be restored?,yes
+33,Do you keep the access log for a year?,yes

@@ -1,0 +1,3 @@
+vera therapy 08:00 20:00
+gleb surgery 08:00 20:00
+gleb therapy 20:00 08:00

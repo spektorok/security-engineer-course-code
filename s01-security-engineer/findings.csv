@@ -1,0 +1,7 @@
+finding,likelihood,impact,hours,why
+Server version in the reply header,4,1,1,easy to see but gives almost nothing
+Old library with a known hole (code never calls it),1,4,24,no way to reach it from outside
+Orders file in the public folder,5,5,0.2,anyone with the address gets all customers
+Admin panel: password only,4,5,4,one stolen password opens the whole shop
+Script on the payment page: nobody watches changes,3,5,16,cards can be copied for weeks
+Backup never restored,2,5,8,one bad day can close the shop

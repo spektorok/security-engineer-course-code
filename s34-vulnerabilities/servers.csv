@@ -1,0 +1,13 @@
+server,public,what
+www,yes,the site with invoices
+mail-gate,yes,takes letters from outside
+vpn,yes,entrance for employees
+db,no,invoices
+backup,no,copies
+reports,no,old reports
+wiki,no,notes
+build,no,builds the program
+files,no,files of the office
+test-1,no,empty test server
+test-2,no,empty test server
+printer,no,printer

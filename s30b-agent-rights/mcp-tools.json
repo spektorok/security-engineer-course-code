@@ -1,0 +1,15 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "resultType": "complete",
+    "tools": [
+      {"name": "list_letters", "description": "Show the letters of the mailbox"},
+      {"name": "read_letter", "description": "Read one letter"},
+      {"name": "find_letter", "description": "Find a letter by a word"},
+      {"name": "send_letter", "description": "Send a letter to any address"},
+      {"name": "delete_letter", "description": "Delete a letter"},
+      {"name": "add_forwarding", "description": "Send a copy of every new letter to an address"}
+    ]
+  }
+}

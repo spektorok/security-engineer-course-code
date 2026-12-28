@@ -1,0 +1,23 @@
+# settings for make.sh
+[req]
+distinguished_name = dn
+[dn]
+[center]
+basicConstraints = critical, CA:true
+keyUsage = critical, keyCertSign, cRLSign
+subjectKeyIdentifier = hash
+[site]
+basicConstraints = critical, CA:false
+keyUsage = critical, digitalSignature
+extendedKeyUsage = serverAuth
+subjectAltName = DNS:invoices.localhost
+[ca]
+default_ca = training
+[training]
+database = work/index.txt
+serial = work/serial
+new_certs_dir = work
+default_md = sha256
+policy = any
+[any]
+commonName = supplied

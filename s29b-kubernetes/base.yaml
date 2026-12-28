@@ -1,0 +1,23 @@
+# The place of the lesson: one namespace, one password, one setting. The label repeats lesson s29a: no root in any pod here.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: shop
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: db-password
+  namespace: shop
+stringData:
+  password: training-only-not-real
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: settings
+  namespace: shop
+data:
+  currency: USD

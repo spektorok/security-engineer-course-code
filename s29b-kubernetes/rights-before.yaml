@@ -1,0 +1,14 @@
+# A MISTAKE ON PURPOSE. The invoices pod could not read its setting, so somebody gave "edit" to the shared account.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: make-it-work
+  namespace: shop
+subjects:
+  - kind: ServiceAccount
+    name: default
+    namespace: shop
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: edit

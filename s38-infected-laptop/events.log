@@ -1,0 +1,7 @@
+{"time": "2027-01-19T09:10:04Z", "process": "mail", "by": "olga", "did": "started"}
+{"time": "2027-01-19T13:52:11Z", "process": "word", "by": "mail", "did": "opened invoice-0119.docm"}
+{"time": "2027-01-19T13:52:40Z", "process": "script-runner", "by": "word", "did": "started"}
+{"time": "2027-01-19T13:52:58Z", "process": "script-runner", "by": "word", "did": "connected to 203.0.113.80"}
+{"time": "2027-01-19T13:54:30Z", "process": "updater.tmp", "by": "script-runner", "did": "started"}
+{"time": "2027-01-19T14:05:00Z", "process": "updater.tmp", "by": "script-runner", "did": "tried 25 names at the invoice service"}
+{"time": "2027-01-19T14:12:09Z", "process": "excel", "by": "olga", "did": "opened january.xlsx"}

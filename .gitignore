@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+venv/
+
+# what the lessons make while you work
+run/
+work/
+*.pem
+*.key
+*.token
+*.jar
+course.kubeconfig
+py.tar
+
+# your own answers
+my-work/
+
+# internal
+CHECKED.md
+.DS_Store

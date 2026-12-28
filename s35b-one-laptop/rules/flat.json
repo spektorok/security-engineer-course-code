@@ -1,0 +1,7 @@
+{
+  "office":  ["any"],
+  "guests":  ["any"],
+  "vpn":     ["any"],
+  "admins":  ["any"],
+  "servers": ["any"]
+}

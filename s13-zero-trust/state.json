@@ -1,0 +1,19 @@
+{
+  "people": {
+    "olga": ["staff", "finance"],
+    "denis": ["staff"]
+  },
+  "sessions": {
+    "demo-olga-1": "olga",
+    "demo-olga-2": "olga",
+    "demo-denis-1": "denis"
+  },
+  "devices": {
+    "lap-17": {"key": "demo-device-key-17", "encrypted": true, "patched": true, "lost": false},
+    "lap-22": {"key": "demo-device-key-22", "encrypted": true, "patched": true, "lost": false}
+  },
+  "apps": {
+    "/wiki": {"group": "staff", "company_device": false},
+    "/accounting": {"group": "finance", "company_device": true}
+  }
+}

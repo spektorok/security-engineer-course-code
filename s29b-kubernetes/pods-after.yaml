@@ -1,0 +1,135 @@
+# The same three pods. New: one line with the account in each of them.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: site
+  namespace: shop
+spec:
+  selector:
+    matchLabels: {app: site}
+  template:
+    metadata:
+      labels: {app: site}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: app
+          image: python:3.14-alpine
+          command: ["python3", "-B", "app.py"]
+          workingDir: /srv
+          env:
+            - {name: ROLE, value: site}
+          volumeMounts:
+            - {name: code, mountPath: /srv, readOnly: true}
+          securityContext:            # everything from lesson s29a
+            runAsNonRoot: true
+            runAsUser: 10001
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+            seccompProfile: {type: RuntimeDefault}
+      volumes:
+        - name: code
+          configMap: {name: code}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: site
+  namespace: shop
+spec:
+  selector: {app: site}
+  ports:
+    - port: 8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: invoices
+  namespace: shop
+spec:
+  selector:
+    matchLabels: {app: invoices}
+  template:
+    metadata:
+      labels: {app: invoices}
+    spec:
+      serviceAccountName: invoices
+      containers:
+        - name: app
+          image: python:3.14-alpine
+          command: ["python3", "-B", "app.py"]
+          workingDir: /srv
+          env:
+            - {name: ROLE, value: invoices}
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: db-password, key: password}
+          volumeMounts:
+            - {name: code, mountPath: /srv, readOnly: true}
+          securityContext:            # everything from lesson s29a
+            runAsNonRoot: true
+            runAsUser: 10001
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+            seccompProfile: {type: RuntimeDefault}
+      volumes:
+        - name: code
+          configMap: {name: code}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: invoices
+  namespace: shop
+spec:
+  selector: {app: invoices}
+  ports:
+    - port: 8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: db
+  namespace: shop
+spec:
+  selector:
+    matchLabels: {app: db}
+  template:
+    metadata:
+      labels: {app: db}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: app
+          image: python:3.14-alpine
+          command: ["python3", "-B", "app.py"]
+          workingDir: /srv
+          env:
+            - {name: ROLE, value: db}
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: db-password, key: password}
+          volumeMounts:
+            - {name: code, mountPath: /srv, readOnly: true}
+          securityContext:            # everything from lesson s29a
+            runAsNonRoot: true
+            runAsUser: 10001
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+            seccompProfile: {type: RuntimeDefault}
+      volumes:
+        - name: code
+          configMap: {name: code}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: db
+  namespace: shop
+spec:
+  selector: {app: db}
+  ports:
+    - port: 8000

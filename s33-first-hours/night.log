@@ -1,0 +1,5 @@
+{"time": "2027-01-22T22:58:10Z", "event": "open_admin", "who": "denis", "from": "203.0.113.91", "result": "ok"}
+{"time": "2027-01-22T23:12:44Z", "event": "create_user", "who": "denis", "from": "203.0.113.91", "result": "ok", "new_user": "support2", "rights": "admin"}
+{"time": "2027-01-22T23:31:00Z", "event": "export_clients", "who": "denis", "from": "203.0.113.91", "result": "ok", "per_minute": 8}
+{"time": "2027-01-22T23:36:02Z", "event": "login", "who": "anna", "from": "192.0.2.44", "result": "ok"}
+{"time": "2027-01-22T23:40:00Z", "event": "alarm", "who": "rule", "from": "journal", "result": "export at night by one person"}

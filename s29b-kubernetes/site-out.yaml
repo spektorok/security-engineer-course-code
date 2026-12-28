@@ -1,0 +1,19 @@
+# Level 3 of the homework. Outgoing traffic of the site pod: only to invoices, and port 53 to learn addresses by name.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: site-only-to-invoices
+  namespace: shop
+spec:
+  podSelector:
+    matchLabels: {app: site}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - podSelector:
+            matchLabels: {app: invoices}
+      ports:
+        - port: 8000
+    - ports:
+        - {port: 53, protocol: UDP}
+        - {port: 53, protocol: TCP}

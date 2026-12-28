@@ -1,0 +1,10 @@
+files.read
+files.write
+files.delete
+copies.read
+copies.write
+copies.replace
+copies.delete
+archive.write
+people.write
+rights.write

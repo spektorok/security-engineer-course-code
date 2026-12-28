@@ -1,0 +1,3 @@
+$ curl -I http://invoices.test/
+HTTP/1.1 301 Moved Permanently
+Location: https://invoices.test/

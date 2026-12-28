@@ -1,0 +1,4 @@
+    if content.startswith(b"%PDF-"):
+        number = secrets.token_hex(16)
+        (UPLOADS / f"{number}.pdf").write_bytes(content)
+        return 200, {}, f"pdf={number}\n".encode()

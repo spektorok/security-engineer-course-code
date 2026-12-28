@@ -1,0 +1,7 @@
+{
+  "office":  ["invoices", "printer"],
+  "guests":  [],
+  "vpn":     ["invoices"],
+  "admins":  ["invoices", "database", "copies"],
+  "servers": ["database"]
+}

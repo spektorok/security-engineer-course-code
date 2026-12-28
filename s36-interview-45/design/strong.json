@@ -1,0 +1,7 @@
+{
+  "find the person by": "login service and its number",
+  "an invoice opens for": "its company",
+  "when a person leaves": "close the sessions",
+  "password next to the company login": false,
+  "a company domain is": "proved by a DNS record"
+}

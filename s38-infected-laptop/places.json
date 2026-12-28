@@ -1,0 +1,17 @@
+{
+  "same server": {
+    "laptop of olga": ["olga", "denis"],
+    "shared folder with invoices": ["olga", "denis"],
+    "COPIES in the next folder": ["olga", "denis"]
+  },
+  "another server": {
+    "laptop of olga": ["olga", "denis"],
+    "shared folder with invoices": ["olga", "denis"],
+    "COPIES on another server": ["denis"]
+  },
+  "locked copies": {
+    "laptop of olga": ["olga", "denis"],
+    "shared folder with invoices": ["olga", "denis"],
+    "COPIES with a lock for 30 days": []
+  }
+}

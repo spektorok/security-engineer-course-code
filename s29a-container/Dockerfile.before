@@ -1,0 +1,5 @@
+FROM python:3.14-alpine
+WORKDIR /srv
+ENV HOST=0.0.0.0
+COPY app.py .
+CMD ["python3", "-u", "app.py"]

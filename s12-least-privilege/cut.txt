@@ -1,0 +1,4 @@
+files.read
+copies.read
+copies.write
+copies.delete.old
